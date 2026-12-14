@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Background Images for Each Page */
+body.page-one {
+    background-image: url('./images/bg1.png');
+}
+
+body.page-two {
+    background-image: url('./images/bg.webp');
+}
+
+/* Character Selection Layout */
+.character-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.char-btn {
+    width: 180px;
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.char-btn:hover {
+    transform: scale(1.08);
+    border-color: white;
+}
+
+/* Pop-Up Styling */
+#popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#popup-overlay.hidden {
+    display: none;
+}
+
+#popup-img {
+    max-width: 80%;
+    max-height: 80%;
+    cursor: pointer;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+}
+
+/* Second Page Styling */
+.solo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.solo-char {
+    width: 250px;
+    height: 320px;
+    object-fit: cover;
+    cursor: pointer;
+    /* Continuous eerie glitch loop on the second page */
+    animation: solo-glitch 2.5s infinite;
+}
+
+.dialogue-box {
+    background: pink;
+    color: white;
+    border: 2px solid white;
+    padding: 20px 40px;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- GLITCH ANIMATIONS --- */
+
+/* Active 1-second glitch when reacting on Page 1 */
+.glitch-active {
+    animation: glitch-reaction 0.2s infinite;
+    border-color: #ff003c !important;
+}
+
+@keyframes glitch-reaction {
+    0% {
+        transform: translate(0, 0) skew(0deg);
+        filter: drop-shadow(-4px 0 #ff003c) drop-shadow(4px 0 #00f0ff) contrast(150%);
+    }
+    25% {
+        transform: translate(-5px, 3px) skew(-8deg);
+        filter: drop-shadow(5px 0 #ff003c) drop-shadow(-5px 0 #00f0ff) invert(20%);
+    }
+    50% {
+        transform: translate(5px, -3px) skew(8deg);
+        filter: drop-shadow(-5px 0 #00f0ff) drop-shadow(5px 0 #ff003c) hue-rotate(90deg);
+    }
+    75% {
+        transform: translate(-3px, -2px) skew(-4deg);
+        filter: drop-shadow(4px 0 #ff003c) drop-shadow(-4px 0 #00f0ff) contrast(200%);
+    }
+    100% {
+        transform: translate(0, 0) skew(0deg);
+        filter: drop-shadow(-4px 0 #ff003c) drop-shadow(4px 0 #00f0ff);
+    }
+}
+
+/* Periodic glitch burst for Character 4 on Page 2 */
+@keyframes solo-glitch {
+    0%, 82%, 100% {
+        transform: translate(0, 0) skew(0deg);
+        filter: none;
+    }
+    84% {
+        transform: translate(-6px, 2px) skew(-10deg);
+        filter: drop-shadow(-5px 0 #ff003c) drop-shadow(5px 0 #00f0ff) contrast(180%);
+    }
+    88% {
+        transform: translate(6px, -2px) skew(10deg);
+        filter: drop-shadow(5px 0 #ff003c) drop-shadow(-5px 0 #00f0ff) invert(15%);
+    }
+    92% {
+        transform: translate(-4px, -3px) skew(-6deg);
+        filter: drop-shadow(-4px 0 #00f0ff) drop-shadow(4px 0 #ff003c) hue-rotate(120deg);
+    }
+    96% {
+        transform: translate(3px, 2px) skew(4deg);
+        filter: contrast(160%);
+    }
+}

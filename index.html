@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick a Doki!</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-one">
+
+    <!-- Background Music & Click Sound -->
+    <audio id="bg-music" src="./audio.mp3" loop autoplay></audio>
+    <audio id="option-sound" src="./click.mp3"></audio>
+
+    <!-- 4 Character Selection Grid -->
+    <div class="character-container">
+        <img src="./images/yuri.png" alt="Character 1" class="char-btn other-char">
+        <img src="./images/natsuki.jpg" alt="Character 2" class="char-btn other-char">
+        <img src="./images/sayori.jpg" alt="Character 3" class="char-btn other-char">
+        <img src="./images/monika.jpg" alt="Character 4" id="char4" class="char-btn">
+    </div>
+
+    <!-- Hidden Image Pop-Up -->
+    <div id="popup-overlay" class="hidden">
+        <img src="./images/option.png" alt="Pop-up Image" id="popup-img">
+    </div>
+
+    
+    <script src="./script.js"></script>
+</body>
+</html>
